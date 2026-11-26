@@ -1,0 +1,70 @@
+No.	Topic
+1	Understanding Redis Strings
+2	SET and GET in depth
+3	MSET and MGET
+4	SETNX
+5	INCR and DECR
+6	INCRBY and DECRBY
+7	APPEND
+8	STRLEN
+9	EXPIRE and TTL
+10	Real-world Node.js project
+
+
+
+One piece of advice
+Don't just complete topics. Make sure you can explain:
+
+What is it?
+Why do we use it?
+How does it work internally?
+Where is it used in real-world backend applications?
+How do we implement it using Node.js?
+
+
+Day 2 Mini Project: Build an OTP management system using Node.js and Redis Strings.
+
+Project Description
+    Build an OTP (One-Time Password) management system using Node.js, Express.js and Redis.
+    Your application should generate OTPs, store them in Redis, retrieve them when required, and automatically expire them after a specific time.
+
+Project Requirements
+
+1. Generate OTP
+    Generate a random 6-digit OTP for a user.
+    Each user should receive a unique OTP.
+
+2. Store OTP in Redis
+    Store the OTP using the user's email or mobile number as the key.
+    Use Redis Strings.
+
+3. OTP Expiration
+    OTP should automatically expire after 2 minutes.
+    Use Redis expiration functionality.
+
+4. Retrieve OTP
+    Retrieve the OTP using the user's email or mobile number.
+
+
+5. Verify OTP
+    Accept the OTP entered by the user.
+    Compare it with the OTP stored in Redis.
+    Return success or failure.
+
+
+6. Delete OTP
+    Once OTP verification succeeds, delete the OTP from Redis.
+    Prevent reuse of the same OTP.
+
+
+7. Check OTP Expiration
+    Check how much time remains before the OTP expires.
+
+
+
+
+Method	Endpoint	Purpose
+POST	/generate-otp	Generate and store OTP
+POST	/verify-otp	Verify OTP
+GET	/otp-status/:email	Check OTP status
+DELETE	/delete-otp/:email	Delete OTP

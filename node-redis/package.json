@@ -1,0 +1,19 @@
+{
+  "name": "node-redis",
+  "version": "0.0.1",
+  "description": "learing redis with node",
+  "main": "index.js",
+  "scripts": {
+    "dev":"nodemon index.js"
+  },
+  "keywords": [
+    "node.js",
+    "redis"
+  ],
+  "author": "shivam",
+  "license": "ISC",
+  "dependencies": {
+    "nodemon": "^3.1.14",
+    "redis": "^6.4.0"
+  }
+}
