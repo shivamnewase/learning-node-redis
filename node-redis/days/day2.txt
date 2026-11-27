@@ -1,14 +1,17 @@
 No.	Topic
 1	Understanding Redis Strings
-2	SET and GET in depth
-3	MSET and MGET
-4	SETNX
-5	INCR and DECR
-6	INCRBY and DECRBY
-7	APPEND
-8	STRLEN
-9	EXPIRE and TTL
-10	Real-world Node.js project
+2	SET and GET in depth    -----------> set and get      set return ok and get return value
+3	MSET and MGET           -----------> set multiple value and get multiple value   --- mset return OK mget return all value
+4	SETNX                   -----------> set key if not exist  (set if not exist) ---->> if very 1st time set it return (integer) 1 and already exist return (integer) 0
+5	INCR and DECR           -----------> increase or decrease a numeric value by 1  --------->> value return increase by 1 or decrease by 1 value return
+6	INCRBY and DECRBY       -----------> increase or decrease a amount / number value by specific amount / number ---------> if exist key increment or decrement by specific number / amount or if not exist that it will create by that specific amount / number
+7	APPEND                  -----------> add text at end of exisitng string / appending text at end of exisitng text
+8	STRLEN                  -----------> helps to calculate len of string ---------> return (integer) len
+9	EXPIRE and TTL          -----------> EXPIRE is used to set expiry at perticular key or filed using expire key_name time_in_sec -------> return (integer)1 if set other wise give (integer) 0  
+                            -----------> TTL is used to check time is remaining for that perticular expiry applied filled ----> return time to remaing in sec  
+
+10 PERSIST                  -----------> remove applied expire for that perticular key / filed its remove expire time
+11	Real-world Node.js project
 
 
 
