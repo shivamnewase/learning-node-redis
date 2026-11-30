@@ -1,0 +1,77 @@
+6. Day 3 Mini Project – Task Management Queue
+
+
+Project: Simple Task Queue
+Build a task management system using:
+
+Node.js
+Express.js
+Redis Lists
+Requirements
+
+
+No.	    API	Method	        Redis       Command
+1	    /add-task	        POST	    RPUSH
+2	    /get-tasks	        GET	        LRANGE
+3	    /process-task	    POST	    LPOP
+4	    /task-count	        GET	        LLEN
+5	    /remove-task	    DELETE	    LREM
+6	    /trim-tasks	        DELETE	    LTRIM
+
+-----------------------------------------****--------------------------------------
+-----------------------------------------****--------------------------------------
+
+Step 1: Add tasks
+
+    json
+    {
+        "task": "Send Email"
+    }
+
+    json
+    {
+        "task": "Generate Invoice"
+    }
+
+-----------------------------------------****--------------------------------------
+-----------------------------------------****--------------------------------------
+
+
+Step 2: Retrieve tasks
+
+    Expected response:
+
+    {
+        "tasks": [
+            "Send Email",
+            "Generate Invoice"
+        ]
+    }
+
+
+-----------------------------------------****--------------------------------------
+-----------------------------------------****--------------------------------------
+
+
+Step 3: Process task
+
+    Use LPOP to retrieve and remove the oldest task.
+
+    Expected response:
+
+    {
+        "message": "Task processed",
+        "task": "Send Email"
+    }
+
+
+-----------------------------------------****--------------------------------------
+-----------------------------------------****--------------------------------------
+
+Step 4: Check pending tasks
+
+    Use LLEN to retrieve the number of pending tasks.
+
+    This project will help you understand how Redis Lists work in a backend application.
+
+    Note: This is a learning project, not a production-safe job queue. A task can be lost if the application removes it and then crashes during processing.
