@@ -1,0 +1,25 @@
+{
+  "name": "unique-user-management-system",
+  "version": "0.0.1",
+  "description": "unique user store in redis and get users , remove and find by id and total user and delete user",
+  "main": "index.js",
+  "type": "module",
+  "scripts": {
+    "dev": "node --watch index.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [
+    "node.js",
+    "redis",
+    "ioredis",
+    "express"
+  ],
+  "author": "shivam",
+  "license": "ISC",
+  "dependencies": {
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "ioredis": "^6.1.0"
+  }
+}

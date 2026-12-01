@@ -1,0 +1,35 @@
+Project: Unique User Management System
+
+
+
+Technology:
+
+Node.js
+Express.js
+Redis
+Redis Sets
+We'll build these five APIs:
+
+cmd--->>
+
+1. SADD
+2. SREM
+3. SMEMBERS
+4. SISMEMBER
+5. SINTER
+6. SUNION
+7. SDIFF
+8. SCARD
+
+
+
+Method	        Endpoint	            Redis Command
+POST	        /add-user	            SADD
+GET	            /users	                SMEMBERS
+DELETE	        /remove-user	        SREM
+GET	            /check-user/:id	        SISMEMBER
+GET	            /user-count	            SCARD
+
+
+
+Bonus: Find common users between two groups using SINTER.
