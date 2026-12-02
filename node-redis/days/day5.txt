@@ -1,0 +1,41 @@
+
+
+REDIS Hash
+
+A Redis hash is data structure that stores multiple key value pair or an object inside single Redis key.
+
+
+A Redis hash is data structure that store object inside a single Redis key
+
+
+
+1. HSET       -- to set filed value inside hash using HSET <key> <failed> <value>
+2. HGET       -- to get filed value inside hash using HGET <key> <filed>
+3. HGETALL    -- to get all filed and value
+4. HMGET      -- to get perticular field value
+5. HDEL       -- to delete perticular filed and value in hash
+6. HLEN       -- to get length of hash
+7. HKEYS      -- to print all keys of hash
+8. HVALS      -- to print all values of hash
+9. HEXISTS    -- to check that keys exist in hash
+10.INCRBY     -- increment number value by specified number
+
+
+
+Method	            Endpoint	                    Purpose	Redis Command
+POST	            /add-user	                    Create user profile	HSET
+GET	                /user/:id	                    Get complete profile	HGETALL
+GET	                /user/:id/:field	            Get specific field	HGET
+PUT	                /update-user/:id	            Update profile	HSET
+DELETE	            /delete-user/:id/:field	        Delete specific field	HDEL
+GET	                /check-user/:id/:field	        Check field existence	HEXISTS
+
+
+{
+    "id": 101,
+    "name": "Rahul",
+    "age": 25,
+    "email": "rahul@gmail.com",
+    "city": "Mumbai",
+    "role": "Developer"
+}
