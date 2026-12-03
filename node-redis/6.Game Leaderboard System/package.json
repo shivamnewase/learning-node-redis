@@ -1,0 +1,23 @@
+{
+  "name": "game-leaderboard-system",
+  "version": "0.0.1",
+  "description": "game leaderboard system to track player scores",
+  "main": "index.js",
+  "type": "module",
+  "scripts": {
+    "dev": "node --watch index.js"
+  },
+  "keywords": [
+    "node",
+    "express",
+    "redis"
+  ],
+  "author": "shivam",
+  "license": "ISC",
+  "dependencies": {
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "ioredis": "^6.1.1"
+  }
+}

@@ -1,0 +1,75 @@
+SORTED SETS 
+
+
+A Sorted sets is a redis data strucutre that stores unique members along with their score.
+
+unlike normal sets
+
+1. member are unique only.
+2. member associated with scores.
+3. members are automatically sorted based on scores (by default asc).
+
+-------------------------------------------------------------------------------------------------------------
+
+set ==>> unique elements
+sorted sets ===>> unique elements + scores + automatically score-based ordering.
+
+-------------------------------------------------------------------------------------------------------------
+
+Features                     sets                                sorted sets
+
+ordering                      NO                                    YES
+access by rank                NO                                    YES
+access by score               NO                                    YES
+duplicate elements            NO                                    NO
+adding elements               SADD                                  ZADD
+get members                   SMEMBERS                              ZRANGE
+remove elements               SREM                                  ZREM
+score                         NO                                    every member has a score
+
+
+---------------------------------------------------------------------------------------------------------------
+
+
+1. ZADD             ----->> add members in sorted list if its add return 1
+2. ZRANGE           ----->> print / get all sorted list members based on specified number   if its 0 to -1 then get all 
+                                                                                            if its 0 to 2 then get till that number             
+3. ZREVRANGE        ----->> same like above ZRANGE but its reverse that all sorted sets with member only for score specified (WITHSCORES) then score will come                                                                                            
+4. ZINCRBY          ----->> its increase that scores based on specified scores and if member itself is not in sorted list then its created with that scores and if i do  minus (-) score then it will reduce from actual score
+5. ZRANK            ----->> its given the rank of that specified member rank start from 0
+6. ZSCORE           ----->> its given the score of that member 
+7. ZREM             ----->> remove the specified member from the sorted sets 
+8. ZREVRANK         ----->> same like ZRANK but its start from highest to lowest ranking
+9. ZCARD            ----->> its return total number of member in sorted list
+
+
+
+Game Leaderboard System.
+
+
+No.	            Task	                                    Redis Command
+1	            Create a leaderboard	                    ZADD leaderboard 100 Rahul
+2	            Add another player	                        ZADD leaderboard 200 Amit
+3	            Add another player	                        ZADD leaderboard 150 Priya
+4	            Add another player	                        ZADD leaderboard 300 John
+5	            Display all players	                        ZRANGE leaderboard 0 -1
+6	            Display players with scores	                ZRANGE leaderboard 0 -1 WITHSCORES
+7	            Display highest scorer first	            ZREVRANGE leaderboard 0 -1 WITHSCORES
+8	            Increase Rahul's score by 50	            ZINCRBY leaderboard 50 Rahul
+9	            Find Amit's score	                        ZSCORE leaderboard Amit
+10	            Find John's rank	                        ZREVRANK leaderboard John
+11	            Remove Priya	                            ZREM leaderboard Priya
+12	            Count leaderboard members	                ZCARD leaderboard
+
+
+-------------------------------------------------------------------------------------------------------------
+
+Method	        API	                        Purpose
+POST	        /players	                Add a player
+POST	        /players/:name/score	    Update player score
+GET	            /leaderboard	            Get all players ranked
+GET	            /leaderboard/top	        Get top 3 players
+GET	            /players/:name/rank	        Get player rank
+DELETE	        /players/:name              Remove player
+
+
