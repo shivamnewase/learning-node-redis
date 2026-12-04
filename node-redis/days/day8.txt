@@ -1,0 +1,44 @@
+PERSISTENCE
+
+
+what is redis persistence?
+
+Redis stores data into RAM(memory), which load faster / which makes faster 
+
+
+1. store 10000 user in Redis
+2. redis server shutdown unexpectedly
+3. after start redis 
+4. what happend to data?
+--- without persistence data can be lost
+
+that why 
+
+Redis Persistence is mechanisms to store redis data in disk so it can be recovered after a restart.
+
+Redis provide 2 persistence mechanisms
+1. RDB -- Redis Database Backup
+2. AOF -- Append Only File
+
+----------------------------------------------------------------------------------------------------------------------
+
+RDB
+its redis database backups its like taking snapshot of redis dataset at specific points in time.
+
+its kind of taking photograph of redis database.
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+AOF
+
+its kind of Transactions history or its record all write command performed on Redis
+
+its kind of book to stores all cmd in sequence manner when we are writing cmd in redis and when redis server restart that case its used these file to generate or recored dataset using aof file
+
+using these file its recovered all previously stored data with these file
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
